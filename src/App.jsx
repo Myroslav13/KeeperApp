@@ -4,12 +4,12 @@ import Footer from "./components/footer";
 import Main from "./components/Main";
 
 function App() {
-   const [count, setCount] = useState(0);
+   const [notes, setNotes] = useState([]);
 
    return (
       <>
          <Footer></Footer>
-         <Main></Main>
+         <Main notes={notes} setNotes={setNotes}></Main>
       </>
    );
 }
