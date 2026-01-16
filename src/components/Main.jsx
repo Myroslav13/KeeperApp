@@ -2,6 +2,7 @@ import { useState } from "react";
 
 function Main(props) {
    const [note, setNote] = useState({
+      id: 0,
       title: "",
       text: ""
    });
@@ -20,8 +21,15 @@ function Main(props) {
    function handleSubmit(e) {
       e.preventDefault();
       
-      props.setNotes(prevValue => [...prevValue, note]);
+      const lastId = props.notes.length > 0 ? props.notes[props.notes.length - 1].id : -1;
+      const newNote = {
+         ...note,
+         id: lastId + 1
+      };
+      
+      props.setNotes(prevValue => [...prevValue, newNote]);
       setNote({
+         id: 0,
          title: "",
          text: ""
       });
@@ -32,8 +40,8 @@ function Main(props) {
       <main>
          <form onSubmit={(e) => handleSubmit(e)}>
             <input placeholder="Title" name="title" onChange={(e) => handleNoteChange(e)} value={note.title}/>
-            <textarea placeholder="Take a note..." name="text" rows="8" onChange={(e) => handleNoteChange(e)} value={note.text}/>
-            <button type="submit">Add</button>
+            <textarea placeholder="Take a note..." name="text" rows="5" onChange={(e) => handleNoteChange(e)} value={note.text}/>
+            <button type="submit" className="btn-add">Add</button>
          </form>
       </main>
    );
