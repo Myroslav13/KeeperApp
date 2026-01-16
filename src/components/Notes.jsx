@@ -5,7 +5,7 @@ function Notes(props) {
       props.setNotes(prevValue => {
          return prevValue.filter(el => el.id !== id);
       });
-   } 
+   }
 
    return (
       <div className="notes">
