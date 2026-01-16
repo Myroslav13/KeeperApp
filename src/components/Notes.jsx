@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 function Notes(props) {
    function handleDelete(id) {
       props.setNotes(prevValue => {

@@ -21,19 +21,22 @@ function Main(props) {
    function handleSubmit(e) {
       e.preventDefault();
       
-      const lastId = props.notes.length > 0 ? props.notes[props.notes.length - 1].id : -1;
-      const newNote = {
-         ...note,
-         id: lastId + 1
-      };
-      
-      props.setNotes(prevValue => [...prevValue, newNote]);
-      setNote({
-         id: 0,
-         title: "",
-         text: ""
-      });
-      console.log(props.notes);
+      if (!(note.title === "" || note.text === "")) {
+         const lastId = props.notes.length > 0 ? props.notes[props.notes.length - 1].id : -1;
+         const newNote = {
+            ...note,
+            id: lastId + 1
+         };
+         
+         props.setNotes(prevValue => [...prevValue, newNote]);
+         setNote({
+            id: 0,
+            title: "",
+            text: ""
+         });
+      } else {
+         alert("Please write up all the required data!");
+      }
    }
 
    return (
